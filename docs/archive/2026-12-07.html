@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e1d3d">
+<meta name="apple-mobile-web-app-title" content="啓報">
+<title>啓報 — 2026年12月7日 朝刊</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+<style>
+  :root {
+    --bg: #eef1f6;
+    --surface: #ffffff;
+    --ink: #1b2a4a;
+    --ink-soft: #51617f;
+    --ink-faint: #8b97ad;
+    --navy: #0e1d3d;
+    --navy-soft: #9fb3d9;
+    --accent: #2f6fed;
+    --accent-weak: #e3ecfd;
+    --rule: #dfe5ee;
+    --gothic: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--gothic);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:hover .headline, a:hover.headline { color: var(--accent); }
+
+  /* ===== マストヘッド（紺帯） ===== */
+  .masthead-band { background: var(--navy); color: #fff; }
+  .masthead-inner { max-width: 1000px; margin: 0 auto; padding: 18px 20px 26px; }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--navy-soft);
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+  }
+  .top-bar a {
+    color: var(--navy-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .top-bar a:hover { color: #fff; }
+  .masthead { text-align: center; }
+  .masthead h1 {
+    font-size: 52px;
+    font-weight: 800;
+    letter-spacing: 0.28em;
+    text-indent: 0.28em;
+    line-height: 1.15;
+  }
+  .masthead .edition {
+    font-size: 12px;
+    color: var(--navy-soft);
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+    margin-top: 8px;
+  }
+  .crawl-note {
+    font-size: 11.5px;
+    color: var(--ink-faint);
+    text-align: center;
+    letter-spacing: 0.06em;
+    padding: 12px 16px 0;
+  }
+
+  .sheet { max-width: 1000px; margin: 0 auto; padding: 16px 20px 56px; }
+
+  /* ===== カード共通 ===== */
+  .card {
+    background: var(--surface);
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(14, 29, 61, 0.06), 0 4px 16px rgba(14, 29, 61, 0.05);
+    padding: 26px 28px;
+    margin-top: 16px;
+  }
+
+  /* ===== 共通パーツ ===== */
+  .kicker {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--accent);
+    letter-spacing: 0.2em;
+    text-indent: 0.1em;
+    padding: 3px 12px;
+    border-radius: 999px;
+  }
+  .meta { font-size: 12px; color: var(--ink-faint); letter-spacing: 0.03em; }
+  .meta .src { color: var(--ink-soft); font-weight: 600; }
+  .meta .score { color: var(--accent); font-weight: 600; }
+  .tags { display: inline-flex; gap: 6px; flex-wrap: wrap; vertical-align: middle; }
+  .tag {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-weak);
+    padding: 2px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .excerpt { font-size: 13.5px; color: var(--ink-soft); }
+  .empty-note { font-size: 13px; color: var(--ink-faint); padding: 16px 2px 4px; }
+
+  /* ===== 一面 ===== */
+  .front-top .headline {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 12px 0 10px;
+  }
+  .front-top .excerpt { font-size: 14.5px; max-width: 46em; }
+  .front-top .meta { margin-top: 12px; }
+  .front-subs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 32px;
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--rule);
+  }
+  .front-subs article + article { border-left: 1px solid var(--rule); padding-left: 32px; }
+  .front-subs .headline { font-size: 17px; font-weight: 700; line-height: 1.55; margin-bottom: 6px; }
+  .front-subs .excerpt { margin-bottom: 8px; }
+
+  /* ===== セクション ===== */
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 2px solid var(--navy);
+    padding-bottom: 10px;
+  }
+  .section-head h2 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    font-size: 22px;
+    color: var(--accent);
+  }
+  .section-head .count { font-size: 12px; color: var(--ink-faint); }
+  .section article { padding: 16px 2px; border-bottom: 1px solid var(--rule); }
+  .section article:last-of-type { border-bottom: none; }
+  .section article.extra { display: none; }
+  .section.open article.extra { display: block; }
+  .section .headline { font-size: 15.5px; font-weight: 700; line-height: 1.6; }
+  .section .excerpt { margin-top: 3px; }
+  .section .meta { margin-top: 5px; }
+
+  .more-btn {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    padding: 10px;
+    font-family: var(--gothic);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-weak);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    transition: background 0.15s;
+  }
+  .more-btn:hover { background: #d3e2fb; }
+
+  /* ===== フッター ===== */
+  footer {
+    margin-top: 36px;
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--ink-faint);
+    letter-spacing: 0.15em;
+  }
+
+  /* ===== スマホ ===== */
+  @media (max-width: 640px) {
+    .sheet { padding: 12px 12px 44px; }
+    .masthead-inner { padding: 14px 16px 20px; }
+    .masthead h1 { font-size: 38px; }
+    .masthead .edition { font-size: 10.5px; letter-spacing: 0.16em; text-indent: 0.16em; }
+    .crawl-note { font-size: 10.5px; letter-spacing: 0.02em; }
+    .card { padding: 20px 18px; border-radius: 12px; }
+    .front-top .headline { font-size: 21px; }
+    .front-subs { grid-template-columns: 1fr; gap: 18px; }
+    .front-subs article + article { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 18px; }
+    .section .headline { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead-band">
+  <div class="masthead-inner">
+    <div class="top-bar">
+      <span>2026年12月7日　月曜日</span>
+      <span>第101号　<a href="../">最新号</a>　<a href="./">バックナンバー</a></span>
+    </div>
+    <header class="masthead">
+      <h1>啓報</h1>
+      <p class="edition">ひとり編集局、毎朝六時発行</p>
+    </header>
+  </div>
+</div>
+
+<p class="crawl-note">今朝の巡回：フィード 41本（うち取得失敗 3本） ／ 拾った記事 151件　＜ 12月6日 11:08 〜 12月7日 11:08 ＞</p>
+
+<div class="sheet">
+
+  <section class="card">
+    <article class="front-top">
+      <span class="kicker">一面</span> <span class="tags"><span class="tag">デザイン</span><span class="tag">AI</span></span>
+      <a href="https://news.nicovideo.jp/watch/nw20094555?news_ref=watch_60_nw19078439" target="_blank" rel="noopener"><h2 class="headline">アストロデザインPrivate Show 2026、VEGA H2と8K・ AI の新展開 [Report NOW!]</h2></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイナー and AI）</span>　12月7日 10:23　　<span class="score">注目度 ★★★★☆</span>　　<span class="tags"><span class="tag">デザイン</span><span class="tag">AI</span></span></p>
+    </article>
+    <div class="front-subs">
+      <article>
+        <a href="https://finders.me/kqFQxAgu3YgWgvBF_w" target="_blank" rel="noopener"><h3 class="headline">身体と脳から、未来社会を デザイン する 慶應SDM公開講座で新任2教授が語った フィジカル AI と ...</h3></a>
+        
+        <p class="meta"><span class="src">Googleアラート（デザイン and AI）</span>　12月7日 09:08　　<span class="tags"><span class="tag">デザイン</span><span class="tag">AI</span></span></p>
+      </article>
+      <article>
+        <a href="https://news.dellows.jp/881909/?from=related_list" target="_blank" rel="noopener"><h3 class="headline">VOLTMINDとMCL盛岡情報ビジネス＆ デザイン 専門学校、 AI 分野で協定締結 - Dellows News</h3></a>
+        
+        <p class="meta"><span class="src">Googleアラート（デザイン and AI）</span>　12月7日 00:53　　<span class="tags"><span class="tag">デザイン</span><span class="tag">AI</span></span></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="card section">
+    <div class="section-head"><h2><span class="material-symbols-outlined">auto_awesome</span>AI</h2><span class="count">48件</span></div>
+    <article class="item">
+      <a href="https://ai-hikari-ai.com/news/claude-design-merge-into-claude-20261206-0900/" target="_blank" rel="noopener"><h3 class="headline">スタンドアロン版は12月14日に終了——久留米・福岡の中小企業向け AI デザイン活用ガイド</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイナー and AI）</span>　12月6日 21:25　　<span class="tags"><span class="tag">デザイン</span><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item">
+      <a href="https://t.co/SNf5D4CVfU" target="_blank" rel="noopener"><h3 class="headline">デザイン特化 AI モデル「Juice-1」とは？ 実際に使ってCodexのデザインを強化してみた</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイナー and AI）</span>　12月6日 20:10　　<span class="tags"><span class="tag">デザイン</span><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item">
+      <a href="https://prtimes.jp/main/html/rd/p/000000083.000187561.html" target="_blank" rel="noopener"><h3 class="headline">GINZA SIXを手がけた建築デザイン会社が AI に任せたのは「創造以外の49%」 - PR TIMES</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイナー and AI）</span>　12月6日 19:36　　<span class="tags"><span class="tag">デザイン</span><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://www.techno-edge.net/article/2026/12/07/5918.html" target="_blank" rel="noopener"><h3 class="headline">生成 AI グラビアをグラビアカメラマンが作るとどうなる？第80回：Ming-Image 0.2 Design 登場 ...</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイン and AI）</span>　12月7日 10:26　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://www.bloomberg.com/jp/news/articles/2026-12-06/TPEBSGKJH6V400" target="_blank" rel="noopener"><h3 class="headline">「日本株強気」国内勢鮮明で海外と温度差、 AI 警戒根強く－市場調査 - Bloomberg</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（AI）</span>　12月7日 10:10　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://mmdlabo.jp/investigation/detail_2577.html" target="_blank" rel="noopener"><h3 class="headline">2026年商品・サービス選びにおける AI 利用実態調査 - MMD研究所</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（AI）</span>　12月7日 10:01　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://cloud.google.com/blog/ja/topics/customers/hitachi-power-solutions-automates-ai-agent-development-with-gemini/" target="_blank" rel="noopener"><h3 class="headline">日立パワーソリューションズ: Gemini で現場主導の AI エージェント開発を自走化し - Google Cloud</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（AI）</span>　12月7日 09:59　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://diamond.jp/articles/-/404495" target="_blank" rel="noopener"><h3 class="headline">「英語は AI に任せればいい」と思う人が知らない事実 - ダイヤモンド・オンライン</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（AI）</span>　12月7日 09:45　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://www.riken.jp/pr/news/2026/20261207_1/index.html" target="_blank" rel="noopener"><h3 class="headline">「JAPAN SCIENTIST AI JAM SESSION 2026」を開催しました | 理化学研究所</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（AI）</span>　12月7日 09:43　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://prtimes.jp/main/html/rd/p/000000032.000176229.html" target="_blank" rel="noopener"><h3 class="headline">中小企業向けの AI マーケティングツール「Amo」、広告用の画像・動画を AI で作成 ... - PR TIMES</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイナー and AI）</span>　12月7日 09:33　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://www.nikkei.com/article/DGXZQOUC248WR0U6A121C2000000/" target="_blank" rel="noopener"><h3 class="headline">東芝 AI 先生は褒め上手、成長意欲「いいね！」で喚起 溶接工育成1.5倍速 - 日本経済新聞</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（AI）</span>　12月7日 09:31　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://dcross.impress.co.jp/docs/news/004971.html" target="_blank" rel="noopener"><h3 class="headline">創造プロセスと知の循環を AI 技術で一体化し、イノベーションを継続的に生む組織へ</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイン and AI）</span>　12月7日 09:01　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://www.city.kobe.lg.jp/a53704/kurashi/tax/zeicontactcenter_rfc.html" target="_blank" rel="noopener"><h3 class="headline">AI を活用した税お問い合わせセンター構築・運営業務に関する意見招請（RFC） - 神戸市</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（AI）</span>　12月7日 09:01　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://atmarkit.itmedia.co.jp/ait/articles/2612/07/news018.html" target="_blank" rel="noopener"><h3 class="headline">AI 駆動開発で陥る「誰がどれほどLLMを使ったのか不明」、みんなの銀行はどう対処？ - IT</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイン and AI）</span>　12月7日 08:36　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://kabutan.jp/news/marketnews/?b=n202612070052" target="_blank" rel="noopener"><h3 class="headline">前場に注目すべき3つのポイント～ AI 関連の中小型株やセキュリティ関連に資金が向かう可能性</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（AI）</span>　12月7日 08:33　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://www.nri.com/jp/media/column/kiuchi/20261207_2.html" target="_blank" rel="noopener"><h3 class="headline">AI 株を揺さぶる二つの不安：オープン AI の売上とエヌビディアの開示</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（AI）</span>　12月7日 08:33　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://www.watch.impress.co.jp/docs/series/nishida/2162317.html" target="_blank" rel="noopener"><h3 class="headline">AI エージェント時代もインフラの本命は「AWS」 CPU、セキュリティ、オープンモデル</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（AI）</span>　12月7日 08:28　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://www.m2j.co.jp/market/report/121680" target="_blank" rel="noopener"><h3 class="headline">【株価指数】半導体・ AI 関連株、米FOMC、日米政治動向など - マネースクエア</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（AI）</span>　12月7日 08:19　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://toyokeizai.net/articles/-/966718?display=b" target="_blank" rel="noopener"><h3 class="headline">AI バブルが弾ければ史上最大の崩壊になるワケ…鉄道やネットのブームを超える規模</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（AI）</span>　12月7日 07:51　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://mainichi.jp/articles/20261205/k00/00m/020/050000c" target="_blank" rel="noopener"><h3 class="headline">AI 上司に「解雇」される時代？ 管理強化で「ディストピア」に | 毎日新聞</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（AI）</span>　12月7日 07:31　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.yahoo.co.jp/expert/articles/a54d56a1a433cb799afb78c9dd44993ac1340b20" target="_blank" rel="noopener"><h3 class="headline">英国MI6長官が AI によるサイバー攻撃の脅威を警告―再帰的自己改善（RSI）と公開前の安全性 ...</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（AI）</span>　12月7日 07:12　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://webtan.impress.co.jp/e/2026/12/07/53686" target="_blank" rel="noopener"><h3 class="headline">AI 検索の分析は、従来のSEOと同じ指標ではダメ | Web担当者Forum</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイン and AI）</span>　12月7日 07:07　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://www.publickey1.jp/blog/26/nextjs_165gowebaijsts.html" target="_blank" rel="noopener"><h3 class="headline">Next.js 16.5でGo言語によるWebアプリケーション開発が可能に。 AI 時代にはJS/TSの ... - Publickey</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（AI）</span>　12月7日 07:02　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://www.asahi.com/articles/ASVD41S5TVD4DIFI019M.html" target="_blank" rel="noopener"><h3 class="headline">AI には「負けるが勝ち」 人間の知性をどう守る？ 批評家の答えは - 朝日新聞</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（AI）</span>　12月7日 06:59　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://webtan.impress.co.jp/n/2026/12/07/53714" target="_blank" rel="noopener"><h3 class="headline">BtoBの情報収集、生成 AI が検索広告を上回る！ マーケターの8割超が業務で利用【メディックス ...</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイン and AI）</span>　12月7日 06:03　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://xtrend.nikkei.com/atcl/contents/18/01524/00001/?P=2&amp;i_cid=nbpnxr_nextpage_child_nxr" target="_blank" rel="noopener"><h3 class="headline">Claude Code「ハーネス」構築術 複数の AI でチームを組む最新手法 - 日経クロストレンド</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイン and AI）</span>　12月7日 02:50　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://www.47news.jp/15336586.html" target="_blank" rel="noopener"><h3 class="headline">米 AI 、ネットの脆弱性発見 大手2社が声明、将来的に影響も - 47NEWS</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイナー and AI）</span>　12月7日 02:09　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://finance.biggo.jp/podcast/fa9730f0018f9c0a" target="_blank" rel="noopener"><h3 class="headline">人間は AI の脇役になることを拒む | Sanjana Friedman｜MTS - BigGo ファイナンス</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイン and AI）</span>　12月7日 00:25　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.dellows.jp/1538708/" target="_blank" rel="noopener"><h3 class="headline">株式会社五割一分に AI ツール4種を実装 | Dellows News（デロウズニュース）</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイン and AI）</span>　12月6日 23:51　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.livedoor.com/article/detail/32993331/" target="_blank" rel="noopener"><h3 class="headline">無料で AI コーディングエージェント向けに配色・書体・余白・構図を題材から決める日本語の ...</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイン and AI）</span>　12月6日 22:36　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://finance.biggo.jp/podcast/07028fbb03845d3f" target="_blank" rel="noopener"><h3 class="headline">ワンショットの AI コンテンツが生む終わりのないスロップ | Lior Albeck｜MTS - BigGo ファイナンス</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイナー and AI）</span>　12月6日 20:09　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.dellows.jp/1226418/" target="_blank" rel="noopener"><h3 class="headline">Maison AI でファッション デザイナーAI 「TOMOKO」の提供開始 - Dellows News</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイナー and AI）</span>　12月6日 16:35　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.yahoo.co.jp/articles/6faadc2f7cec52aea197d3d6fe3c0b8b48d838ea" target="_blank" rel="noopener"><h3 class="headline">コーチやウォルマートに学ぶ小売企業の「 AI 戦略」、試作の前に完成イメージ生成も</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイナー and AI）</span>　12月6日 16:04　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://www.youtube.com/watch?v=N0xIgexG0bg" target="_blank" rel="noopener"><h3 class="headline">新しい AI デバイスは「静か」であるべきだ、と語る元Apple デザイナー # AI #shorts - YouTube</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイナー and AI）</span>　12月6日 14:08　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://xtrend.nikkei.com/atcl/contents/18/00947/00336/" target="_blank" rel="noopener"><h3 class="headline">グッドデザイン大賞はヤマハのドラム用音響機器 企業姿勢も表現 - 日経クロストレンド</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイナー and AI）</span>　12月7日 08:30　　<span class="tags"><span class="tag">デザイン</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://jbpress.ismedia.jp/articles/-/98412?page=4" target="_blank" rel="noopener"><h3 class="headline">名古屋の156億円施設は成功するか？ 愛知を歩いて考えた「偶発性の デザイン 」 大企業と ...</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイン and AI）</span>　12月7日 06:10　　<span class="tags"><span class="tag">デザイン</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://www.chosun.com/jp/politics-national-jp/2026/12/07/TCCGFJJM4VGZPJPUVQYRVRLBME/" target="_blank" rel="noopener"><h3 class="headline">修能は組み立て能力を見るだけ…世にない デザイン 生む学生を選ぶべき</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイン and AI）</span>　12月7日 01:34　　<span class="tags"><span class="tag">デザイン</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://nishispo.nishinippon.co.jp/article/1063477" target="_blank" rel="noopener"><h3 class="headline">三山凌輝、筋トレ姿で見せた〝いかついタトゥー？〟に騒然…MVと同じ デザイン に「ガチのやつ ...</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイン and AI）</span>　12月7日 00:07　　<span class="tags"><span class="tag">デザイン</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://www.city.fukuyama.hiroshima.jp/soshiki/digital/419406.html" target="_blank" rel="noopener"><h3 class="headline">2026年度 【デジタルラボイノベーション】防災備蓄マネジメントに ＡＩ ・ロボットを導入 ... - 福山市</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（AI）</span>　12月7日 10:11</p>
+    </article>
+    <article class="item extra">
+      <a href="https://www.yomiuri.co.jp/kyoiku/kyoiku/news/20261206-GYT1T00096/" target="_blank" rel="noopener"><h3 class="headline">ＡＩ 「読書感想文」に戸惑う教師、違和感頼りに見極め…「使いこなす感想文」にかじ切る学校も</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（AI）</span>　12月7日 09:35</p>
+    </article>
+    <article class="item extra">
+      <a href="https://newscast.jp/smart/news/8398266" target="_blank" rel="noopener"><h3 class="headline">日本のオフィス家具市場規模は2034年までに22億米ドルに達し - Newscast.jp</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイン and AI）</span>　12月7日 08:43</p>
+    </article>
+    <article class="item extra">
+      <a href="https://kabutan.jp/news/marketnews/?b=n202612070024" target="_blank" rel="noopener"><h3 class="headline">７日の株式相場見通し＝売り買い交錯、米 ＡＩ 株波乱も日経平均は前週末急落の反動で下値抵抗力 ...</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（AI）</span>　12月7日 08:11</p>
+    </article>
+    <article class="item extra">
+      <a href="https://www.reuters.com/jp/markets/cryptocurrency/WCV4PMY4TRIVBNVDPHASR5KCZU-2026-12-06/" target="_blank" rel="noopener"><h3 class="headline">オープン ＡＩ とアンソロピック、暗号技術の攻撃防止へ対応加速 | ロイター - Reuters</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（AI）</span>　12月7日 08:07</p>
+    </article>
+    <article class="item extra">
+      <a href="https://www.kknews.co.jp/news/20261207o04" target="_blank" rel="noopener"><h3 class="headline">文科省後援＞英語教員の指導力向上へ ELECが12月に冬期研修会と小学校向けワークショップを開催</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイン and AI）</span>　12月7日 07:08</p>
+    </article>
+    <article class="item extra">
+      <a href="https://japan.zdnet.com/article/35255862/2/" target="_blank" rel="noopener"><h3 class="headline">イトーキ子会社ダルトンが日本の研究力を「空間」から向上--新たな研究施設づくり - (page 2)</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイン and AI）</span>　12月7日 07:04</p>
+    </article>
+    <article class="item extra">
+      <a href="https://webtan.impress.co.jp/n/2026/12/07/53726" target="_blank" rel="noopener"><h3 class="headline">SalesforceがOpenAIとのパートナーシップ拡大の取り組み「ChatGPTforce」を発表</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイン and AI）</span>　12月7日 07:02</p>
+    </article>
+    <article class="item extra">
+      <a href="https://jbpress.ismedia.jp/articles/-/98412" target="_blank" rel="noopener"><h3 class="headline">クールジャパン機構は廃止へ、名古屋の156億円施設は成功するか？ 愛知を歩いて考えた「偶発 ...</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイン and AI）</span>　12月7日 06:05</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.nicovideo.jp/watch/nw20092910?news_ref=search_search" target="_blank" rel="noopener"><h3 class="headline">「工務店のおすすめは？」とChatGPT・Geminiに144回質問、最も多く挙がったのはアイフル ...</h3></a>
+      
+      <p class="meta"><span class="src">Googleアラート（デザイナー and AI）</span>　12月6日 12:17</p>
+    </article>
+    <button class="more-btn" data-count="45">もっとみる（あと45件）▼</button>
+  </section>
+
+  <section class="card section">
+    <div class="section-head"><h2><span class="material-symbols-outlined">palette</span>デザインの潮流</h2><span class="count">1件</span></div>
+    <article class="item">
+      <a href="https://webdesigning.book.mynavi.jp/article/38518/" target="_blank" rel="noopener"><h3 class="headline">近畿大学サイトのジェットコースター動画はなぜ生まれた？ 韓国人クリエイター・Ssestar氏に聞く｜WD MONTHLY TOPIC</h3></a>
+      <p class="excerpt">毎月、Web Designing編集部が注目するトピックを扱う企画「WD MONTHLY TOPIC」。今回は、近畿大学のWebサイト（以下、近大サイト）を取り上げます。 近大サイトのオープニングムービーは、2026年4……</p>
+      <p class="meta"><span class="src">Web Designing</span>　12月7日 07:30</p>
+    </article>
+  </section>
+
+  <section class="card section">
+    <div class="section-head"><h2><span class="material-symbols-outlined">build</span>制作テク・Tips</h2><span class="count">1件</span></div>
+    <article class="item">
+      <a href="https://coliss.com/articles/products/amazon-black-friday-20261207.html" target="_blank" rel="noopener"><h3 class="headline">2026年のAmazon ブラックフライデーもいよいよ最終日！ 私が購入したもの、超目玉お買い得品を紹介します</h3></a>
+      <p class="excerpt">※本ページは、アフィリエイト広告を利用しています。 年に一度のビッグセール「Amazon ブラックフライデー 2026」が期間限定で開催されており、本日（12/7）がセール最終日です。 ブラックフライデーはこの一年で最安……</p>
+      <p class="meta"><span class="src">コリス</span>　12月7日 09:36</p>
+    </article>
+  </section>
+
+  <section class="card section">
+    <div class="section-head"><h2><span class="material-symbols-outlined">grid_view</span>ギャラリー</h2><span class="count">4件</span></div>
+    <article class="item">
+      <a href="https://goodwebdesignmagazine.com/marble-co/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=marble-co" target="_blank" rel="noopener"><h3 class="headline">Marble.co</h3></a>
+      <p class="excerpt">Ｐｏｒｔｆｏｌｉｏ こんにちは。京都を拠点に活動しているデザイン事務所Ｍａｒｂｌｅ．ｃｏです。ものづくりの力で人を楽しませること、作っている自分たちも楽しむことを大切に、ものづくりを行っています。デザインからはじめた事務……</p>
+      <p class="meta"><span class="src">Xux Webzine</span>　12月6日 19:10　　<span class="tags"><span class="tag">デザイン</span></span></p>
+    </article>
+    <article class="item">
+      <a href="https://goodwebdesignmagazine.com/ntt-west-newgrad/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=ntt-west-newgrad" target="_blank" rel="noopener"><h3 class="headline">NTT西日本</h3></a>
+      <p class="excerpt">新卒採用ＷＥＢサイト わたしたちは今、過去から幾年か経過した未来を、生きている。以前と比べて、便利なことも、嬉しいことも驚くことも、たくさん増えた。そんな「今」は、いつかこの時が訪れることを信じて止まず創造しつづけた人が……</p>
+      <p class="meta"><span class="src">Xux Webzine</span>　12月7日 06:30</p>
+    </article>
+    <article class="item">
+      <a href="https://goodwebdesignmagazine.com/jvckenwood-class/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=jvckenwood-class" target="_blank" rel="noopener"><h3 class="headline">CLASS-S</h3></a>
+      <p class="excerpt">ＪＶＣヘッドホン ＪＶＣのハイクラスヘッドホンシリーズＣＬＡＳＳ－Ｓの情報をお届けするＣＬＡＳＳ－Ｓスペシャルサイト。ＳＯＬＩＤＥＧＥシリーズとワイヤレスオーディオレシーバーがラインナップに新登場。 GO TO WEBS……</p>
+      <p class="meta"><span class="src">Xux Webzine</span>　12月6日 19:27</p>
+    </article>
+    <article class="item extra">
+      <a href="https://muuuuu.org/industry/technology/25426.html" target="_blank" rel="noopener"><h3 class="headline">Music Collaboration &amp; File Sharing Platform | FinalFinal</h3></a>
+      
+      <p class="meta"><span class="src">muuuuu.org</span>　12月6日 18:00</p>
+    </article>
+    <button class="more-btn" data-count="1">もっとみる（あと1件）▼</button>
+  </section>
+
+  <section class="card section">
+    <div class="section-head"><h2><span class="material-symbols-outlined">photo_camera</span>写真</h2><span class="count">0件</span></div>
+    <p class="empty-note">今朝は新着なしやで。</p>
+  </section>
+
+  <section class="card section">
+    <div class="section-head"><h2><span class="material-symbols-outlined">business_center</span>ビジネス・人材・ブランド</h2><span class="count">7件</span></div>
+    <article class="item">
+      <a href="https://news.google.com/rss/articles/CBMiREFVX3lxTE1aa2FPVUFVUkRNWTJnaGtFT3lVWVFDYVlSMW14UVVKOXo1YTdVQ3VFamlnQTYzUEs1SzdlaFljZ3B0XzhK?oc=5" target="_blank" rel="noopener"><h3 class="headline">ノダキ野田社長、名古屋中小企業振興会 青年経営研究会にて、日本人唯一のハイダイビング選手・荒田恭兵選手と対談。スポーツ×防災×ブランディングから新たな社会的価値を探る</h3></a>
+      
+      <p class="meta"><span class="src">スポーツマニア</span>　12月7日 09:00　　<span class="tags"><span class="tag">ブランディング</span></span></p>
+    </article>
+    <article class="item">
+      <a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE1lWXNIZl8zaHJpcW84SWUwN0pCeHk1R0diVDh2dURRalg0elpUN1dROEFYRE1zTHZZYWtoUFl1Z0tpRC1VcGthR0ZhWnhTTjh5Mnk3Ti1Qd2NfRmNQaXpOMmJTWkJEeTRH?oc=5" target="_blank" rel="noopener"><h3 class="headline">adjoe、日本累計売上100億円突破 「エンゲージメント・テクノロジー」へリブランディング</h3></a>
+      
+      <p class="meta"><span class="src">GameBusiness.jp</span>　12月6日 19:00　　<span class="tags"><span class="tag">ブランディング</span></span></p>
+    </article>
+    <article class="item">
+      <a href="https://news.google.com/rss/articles/CBMiR0FVX3lxTFAwdE9vekdPNi02S0R3WUxkQ1FoMExzZmZkLU5rTEtaTHM4elU3VWhQRURUd2xhcFBQQWt5d2I0ZzZhTGFLNE1z?oc=5" target="_blank" rel="noopener"><h3 class="headline">ジャパンブランディング、系統用蓄電池のウェビナーを2027年1月中旬に開催</h3></a>
+      
+      <p class="meta"><span class="src">Dellows News</span>　12月6日 18:00　　<span class="tags"><span class="tag">ブランディング</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTFBTWFFUaThmREpCX3k4d3NQemdQZ1BzUHN6cDNoRTBFeGR0NW5iMjY0UjZfNHpOUkZvN3VBTTFKWndBcnhXTmJrZWt1dzFPM2F1aDN2MUJHNUc?oc=5" target="_blank" rel="noopener"><h3 class="headline">創業236年、はじめてのブランディング。福島・喜多方の大和川酒造店が“サーキュラー醸造カンパニー”を名乗り、ロゴを刷新</h3></a>
+      
+      <p class="meta"><span class="src">オリコンニュース</span>　12月6日 16:46　　<span class="tags"><span class="tag">ブランディング</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE5WcDZrQWFFMHBKYmlyZ1hxM1F3TTVoQWIyQ3RBSGR5NC1STlJsNXJNajRyOGduWTNETlhFSHFTRVEyODJMVmROOV9MbFJNRzU5RHROeFZn?oc=5" target="_blank" rel="noopener"><h3 class="headline">＜佐賀県知事選2026＞【農業】担い手育成の方策は？ 全国に誇る農産物のブランディングどうする？ 政策アンケート</h3></a>
+      
+      <p class="meta"><span class="src">佐賀新聞</span>　12月6日 15:00　　<span class="tags"><span class="tag">ブランディング</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://baigie.me/nippo/2026/12/07/maximizer_hayami/" target="_blank" rel="noopener"><h3 class="headline">言いにくいことをつい後回しにしてしまう</h3></a>
+      <p class="excerpt">上司との1on1で、相手に言いにくいことを後回しにしてしまう私の傾向について話した。その中で、「最上志向が邪魔しているのではないか」という話になった。 最上志向とはストレングスファインダーで挙げられる資質のひとつ。自分や……</p>
+      <p class="meta"><span class="src">ベイジの日報</span>　12月7日 08:00</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE9RUkRrdTNMNFo0c1BibkRBUERqS2FhSW5va3hVUmp5eGtweV9YOUNTVXhZRHRFUjNvWnJYYTB1TXpDRlJFTkl3MElnRm5weDhQbFVVeVlSTzg4RkxXcUpOSElvYjBnRWRqcHc?oc=5" target="_blank" rel="noopener"><h3 class="headline">系統用蓄電池のよくある思い込みは正しいのか――参入・収益・電池・安全をめぐる10の誤解を読み解くウェビナーを開催</h3></a>
+      
+      <p class="meta"><span class="src">PR TIMES</span>　12月6日 18:00</p>
+    </article>
+    <button class="more-btn" data-count="4">もっとみる（あと4件）▼</button>
+  </section>
+
+  <section class="card section">
+    <div class="section-head"><h2><span class="material-symbols-outlined">public</span>経済・時事</h2><span class="count">86件</span></div>
+    <article class="item">
+      <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTFAtN2dnMThOZUEtQTlRbF9idTZjQTNEdS1EdGNGdmxxRzQ0Si16ZVJkbmpNd1NjaGhGckwxV0tHSXVLV19rXy1uX3d6b05JUGFSR1ctVk9OeWNLWHBObXN4ZExPZUhYaXZQMnllZEFicDFrRXZxZ1RUYjNoR3FnRFE?oc=5" target="_blank" rel="noopener"><h3 class="headline">AWSが警告、AIエージェントがMCPサーバーを狙い約13分で94の操作を実行</h3></a>
+      
+      <p class="meta"><span class="src">Yahoo!ニュース</span>　12月7日 09:00　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item">
+      <a href="https://news.google.com/rss/articles/CBMiakFVX3lxTFBQSldzWE1SLUFEVXJsQWtvcFhXdXd0Zzd6T0VoejVBVm12MUk0Qi1yaUxMbm93RW95RDNJUmM3TFhURjZ4RFlybzZmbDdVeEh1V3J2WTdRZWYtY1pLdnpaOHowNlVGTjlRcUE?oc=5" target="_blank" rel="noopener"><h3 class="headline">英MI6長官、AIの「再帰的自己改善」が目前に迫っていると警告 開発企業に3つの要請</h3></a>
+      
+      <p class="meta"><span class="src">ITmedia</span>　12月6日 15:38　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item">
+      <a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE50N1JpQ2VmQk0yaGI3b0ZqTFJNYV9YczJlRHNmOG1IQS1YUk5RNFpKNXNsWjJyaGVpczBGMUItbS1iNklkMGloWGVLV0FsOFhkNTV4WGZqckpqRnM4LWQ0?oc=5" target="_blank" rel="noopener"><h3 class="headline">YouTube 完全にAIでつくられた楽曲を収益分配の対象外に | NHKニュース | ＡＩ・ネット・ＩＴ、文化・芸術・エンタメ、アメリカ</h3></a>
+      
+      <p class="meta"><span class="src">NHKニュース</span>　12月6日 13:20　　<span class="tags"><span class="tag">AI</span></span></p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE5SU1lDOWpCQXVpNW15ZVJuMm9DTWRyd0ZVQ2x0SzdfNnBtQW5wdFpPcElGZTR1UHc3QVVxcnNkVTF4OFZxTG9RNmx1TGF1MjkyMGV1RlRQM0JMRHd2cGV4c3Fn?oc=5" target="_blank" rel="noopener"><h3 class="headline">ロシア側は６０万人超が死亡「戦場では毎月５万人が死傷」…英ＭＩ６長官がカタールで講演</h3></a>
+      
+      <p class="meta"><span class="src">読売新聞</span>　12月7日 10:51</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMibEFVX3lxTFBSeExTRE5wYTJod3UwLTdDSTJmbFZCV3NmdGRwV1g5RnhUU2JabFViS24zWlVqYUY1cVpvcUpyQlJkT2VCS2JacjdBYWNXS0dGWnJudWFJdENXZ0RqUUg2TzFUV3ROdk9wRV9YbA?oc=5" target="_blank" rel="noopener"><h3 class="headline">イスラエル野党、新政権樹立で合意 国会信任ならネタニヤフ氏退陣の公算</h3></a>
+      
+      <p class="meta"><span class="src">日本経済新聞</span>　12月7日 10:28</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE9IWWxCdHF6Y2gwbG42cE8yd3JBV0xLaHJpNEt6azU5cWJ1bm10MlZNTHRuc2xCNWpVbE1zRUt0UDB3clZMamFpdmVvblZqR1JURkxwLUxB?oc=5" target="_blank" rel="noopener"><h3 class="headline">エヌビディア、四半期報告書の提出を延期 法令違反の有無を精査</h3></a>
+      
+      <p class="meta"><span class="src">QUICK Money World</span>　12月7日 09:45</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE1FY21sTnFvYUJaWmRGeExZQk9LMDd5SnZmNWdzQjFQU1pOYWZZVGdwd2JWTnZ3a1pYQlZGZzVMMUthZ3JHVnhCT3Y3cjBGZHo5OUhlbUpwOUVRVk1sTEFJUllNQlRVU3Jma3JCN203SXc1ZEZXajd3bU5HOTFKYzA?oc=5" target="_blank" rel="noopener"><h3 class="headline">ウクライナ軍総司令官、前線は「安定」 和平交渉で譲歩する必要なし（ＡＦＰ＝時事）</h3></a>
+      
+      <p class="meta"><span class="src">Yahoo!ニュース</span>　12月7日 09:43</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTFBRdlhsbEdOdTl1bHRQT05RdVBjM21iWE9ZNXRFZlI5Zk5NVFNSN0FtaUhMOEpmRkdxaGswUU13QmlFQWx5ZXN6QjZJVkpweDRGLWlnOTk1dkg5NGlGbThHNmItVDJKUDJnUVZqdEJGdTNrTzN1b0pSb2JFTG8xRVE?oc=5" target="_blank" rel="noopener"><h3 class="headline">中国、宇宙兵器でのミサイル迎撃実験に成功 米軍司令官が確認（CNN.co.jp）</h3></a>
+      
+      <p class="meta"><span class="src">Yahoo!ニュース</span>　12月7日 09:39</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE5RZDkxcDRCamJmeXVRU0tvVHR0ano0RUU0bFItVGJkMXhhdm5ZMzF0OXVGbjUybW1JTzBWeEs1S21PZ0tUbUc1enJIRkxtWGNDTlhjZjRrYmU4RnBwWmJzeTdSZDZSY2V1NXdieA?oc=5" target="_blank" rel="noopener"><h3 class="headline">東証寄り付き 日経平均は反発で始まる キオクシア急伸が投機筋の買い誘う</h3></a>
+      
+      <p class="meta"><span class="src">日本経済新聞</span>　12月7日 09:30</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMifEFVX3lxTE0yYTAxZmVKOXdfMkVnSHllRndhZ1FycWxaQXJLc1U3QndKRHpjQkM1SnhTcnRjTWZnblhIZGRjV1Nvd2VtUFZxN1VObjVkdnJYQUlmWXRCSi14bGVMYW1ORGN3RHhpQnc4R0FjZzNyQnhVRjNKVmdPdVZIZEY?oc=5" target="_blank" rel="noopener"><h3 class="headline">名鉄犬山線の踏切で列車と車が衝突 62歳男性が意識不明の重体 愛知・扶桑町（2026年12月6日掲載）</h3></a>
+      
+      <p class="meta"><span class="src">日テレNEWS NNN</span>　12月7日 09:18</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE4xVVhtQUFraTMwcVNSLWIyS2hUNC1kejAtVWx5dmJXZTd6Qk1iQ3k4X3R1R1ZibVZHVTVUM0tXYU9scElEamo4aEVIYkRZMGVXVE05Vy1qSXBrVUdrUGhBaGFFdFB0anJzQVJVZE1LV29PR2tHR2c?oc=5" target="_blank" rel="noopener"><h3 class="headline">祖国に残る家族への報復恐れながらも…在日外国人らが集会「恐怖は私たちを沈黙させない」</h3></a>
+      
+      <p class="meta"><span class="src">産経ニュース</span>　12月7日 09:12</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMic0FVX3lxTFA5SDkxZEIwTkVUQnpyWmVJM3JrZG8xblFBVVFQenRQRXlaRmxIX1BwR0d6U3FpZF9XakhIckJvRFBHWFNxU0RsYXJBTi1ReHlBYWFsT1BDaWV6T29zeU1JUmpzS2FCTFkxc3N2WkEtOGhaTkk?oc=5" target="_blank" rel="noopener"><h3 class="headline">山形市:ＡＩ「読書感想文」に戸惑う教師、違和感頼りに見極め…「使いこなす感想文」にかじ切る学校も</h3></a>
+      
+      <p class="meta"><span class="src">読売新聞</span>　12月7日 09:10</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE9LM2NBd1RobGNiZG5NN0xyS2tZeDlCd0I0TGZEUHRRSFhaM0Y0T1JyU24yaENjenhLVUxpSTdKZGZ3VktfTnBBT1pXMzdxd1l1aWFvRUo4b1dlN0lmNU1Z?oc=5" target="_blank" rel="noopener"><h3 class="headline">フランス大統領選挙 有力候補ルペン氏と伊メローニ首相が接近</h3></a>
+      
+      <p class="meta"><span class="src">NHKニュース</span>　12月7日 08:58</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE1kYVRDdFZxa3lYTTY1UmRCMkNYd0E2LW44azVEeDdKR2hhTDY3dlNMcENpZmhVelRYSWVoQTdidGtraW8tUlk3ZmpGZ3JSVVR6MHRtWUV3?oc=5" target="_blank" rel="noopener"><h3 class="headline">ダウ396ドル安、エヌビディア８％急落 ビットコイン週末に反発【早読み世界市場】</h3></a>
+      
+      <p class="meta"><span class="src">QUICK Money World</span>　12月7日 08:45</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiUEFVX3lxTE50bnJONWVRSHVmWVpOYXduQUUwY04yUVNlaWRLekpEWWRnVmxsa0RWOW9pWGMtZm1NamgwaFhWQnZOazc0THJVQ3VoQ3RfalFY?oc=5" target="_blank" rel="noopener"><h3 class="headline">ホルムズ海峡でタンカー5隻が爆発・炎上 イラン革命防衛隊発表</h3></a>
+      
+      <p class="meta"><span class="src">Yahoo!ニュース</span>　12月7日 08:44</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE1hTWRDNXhXako0dWJlVzVIODZ5Yjl2dG4yYlBfMWgyQWJEWG9BelQ4WmRETlc3WGVIT1pPOXA4Ym5XREx2ZmRwc05VQjRsdlZyLXktbnk0YUF0MXRCOUZ3VWxuVnpPdzVyYUNkbVpuLXFpZ0txZmZtd1VFR1l3V2M?oc=5" target="_blank" rel="noopener"><h3 class="headline">米司法長官、フアンCEOを擁護 民主党議員「がくぜん」と批判（共同通信）</h3></a>
+      
+      <p class="meta"><span class="src">Yahoo!ニュース</span>　12月7日 08:40</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTFBIaFFidFVSWUcxN1J6R096ZmZrcjJ5YWhRcjhPb3lDel9kdVVmbloyYXZlbDBnT0QyMjVMQm8zRUFwdFllQm1JUVkwTVVPUHJtWjN3UzlORGNkaUVpQ0F2dWpuNnRaUFMycnl2UXpuTTczanB1SUFlZjBoSEtmR3M?oc=5" target="_blank" rel="noopener"><h3 class="headline">家事代行のベアーズ、18万3886人の個人情報漏えい 住所や鍵管理情報も</h3></a>
+      
+      <p class="meta"><span class="src">Yahoo!ニュース</span>　12月7日 08:35</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTFBEWmU2UXpuVnhFRHRpeHM5M2JkVUN5dVVGRU5zQXNxWFJqLS0xbW5LTHlKM3NyMTVkcXFxel9zWWd3MWNaQU9CVkgtWkItOUI1NVhRSWZNUTZjblJEb01z?oc=5" target="_blank" rel="noopener"><h3 class="headline">CIA長官「来春以降 ロシアは外交的選択肢の検討迫られる」</h3></a>
+      
+      <p class="meta"><span class="src">NHKニュース</span>　12月7日 08:34</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE5mamQ3Nk8zbjltSHBCZGN3Y2V6WkJLUzdGZHhmZnE2UExTd04zUWZfaUQ1aHp5UDA2eS14OGdEQXFkU3BRVkhvOEIxTkJvLU5kUTNKVEpZU2puNVBoWGxUdF9RWW1ZTWUxdXJkNDdreGY1VnNOcDduV1R3WkxYUTQ?oc=5" target="_blank" rel="noopener"><h3 class="headline">勢い衰えるロシア軍、数字が示す戦場の現実</h3></a>
+      
+      <p class="meta"><span class="src">Yahoo!ニュース</span>　12月7日 08:32</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE9yNzU1aVRSbFVRbmw0N2FqcVdmaU9LZ1BaSk1hcEp2NEJvay1UZzdWZUlhV2ZqVXVQSzBPSXc2bTBiSlNEcHFQemhnSmtGSnplM3BnNUlIVWpScVNieEFiSmhpY3dLVVJuQkZjc0t3a3BkTzQ5S1JPdV9yd1JVc0k?oc=5" target="_blank" rel="noopener"><h3 class="headline">米国株の23時間取引が始まる（NRI研究員の時事解説）</h3></a>
+      
+      <p class="meta"><span class="src">Yahoo!ニュース</span>　12月7日 08:29</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8zTlVCbHBnMGYteHQzUl9sX01sXzJXcS1FQm1IYkNGMTZmbHpUMVRXeGEzWkxkSEdWeGJIOWJsX2lxWlNCMloxQWJZdk14WEZRd3htQjNCNFA1NzRCVng2d2M2U1JVYlk?oc=5" target="_blank" rel="noopener"><h3 class="headline">イオン熊本爆発 ガス遮断弁、不作動の可能性 地盤が要因との見方も [2026年熊本地震]</h3></a>
+      
+      <p class="meta"><span class="src">朝日新聞</span>　12月7日 08:19</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiS0FVX3lxTE5tLXpqaHBXcGhTSUxhaXNHRWRWaWV1VnVBSkplOEp0LTRUdzYyWG5LaXhnZThIWGZZWVNHWXI0Y294ZWhWYmdKY190Zw?oc=5" target="_blank" rel="noopener"><h3 class="headline">【速報】70歳以上、医療費3割負担の対象拡大へ</h3></a>
+      
+      <p class="meta"><span class="src">47NEWS</span>　12月7日 08:07</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMibEFVX3lxTFBhZGVCN1p5R1E3YVNIekw4R0NkVFhyaTk4UU1DQUc0NldNczB5SnJTSlhRSVZFRTNEblJCaHQzME5HaGhmOC1Vd25wS3JyelRTSDNRQ3g3WGFjOTZfVUxwZXB6aWhDNU1FZ0xZUw?oc=5" target="_blank" rel="noopener"><h3 class="headline">世界の防衛企業、2025年販売額が過去最高 日本首位は三菱重工の28位</h3></a>
+      
+      <p class="meta"><span class="src">日本経済新聞</span>　12月7日 08:00</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxOWmpXRGZtbHc0SWlrQTZieFNIRUUxWmVkanhtMGo5WFREb29sQVpDaEVqd3o5Qi1vdzRMbGVHN3MtbzZHZ0FjcWlfUE80Z2Q5R25GN0xfR2RacmhncGFYWjdCS2lhZHVqc1JDY09DaHZpMzhjS2JGVWFManlZVjdGd0ZydFlTQms?oc=5" target="_blank" rel="noopener"><h3 class="headline">７日の東京株式市場見通し＝半導体株、米司法長官のエヌビディア「犯罪根拠ない」発言支え(ウエルスアドバイザー)</h3></a>
+      
+      <p class="meta"><span class="src">Yahoo!ファイナンス</span>　12月7日 07:48</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTFBORDNFYUdIMEdzd3hlb3NZeG9wWmVwOU83dUJ3Rk4wczBPQThiR0REQmdfNkFSVTduNDc3YTF0VUdDRkpvNzM3NklKcDZyOFlGZEl5NG9QV2pPUGc1bnNSRg?oc=5" target="_blank" rel="noopener"><h3 class="headline">今朝の注目ニュース！ ★キオクシア、日本ハウスなどに注目！</h3></a>
+      
+      <p class="meta"><span class="src">株探</span>　12月7日 07:30</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTFBGdEhwaTlGVnB6V00yd3ZCMFU2Q0RjMGZLUjdzcnA1T3A3XzM2N3c2SU1VTTFtZlRfQWJQTVVnbzRwWFFJTXRIbHI4ak55VG9XS2NhVU13?oc=5" target="_blank" rel="noopener"><h3 class="headline">ＦＯＭＣやＧＤＰ改定値、米ＣＰＩに注目（朝の材料チェック）</h3></a>
+      
+      <p class="meta"><span class="src">QUICK Money World</span>　12月7日 07:20</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxOM3hnTTF3SVo0enREc1hIWG83YTFrUWhwN2pFSk9xeDE2SDFETVM0anp5Um1POTFxVUZHU1phWFF6TFVDQnBxWWJWZHRNbmxqcmFTa2JVVEZpUlVsTXhqVjNWVTJfTzJEaTBMMEFUSlZYX3FPRzZndlpqeHl3Tkx4MFRtdExhWXhZbkxJaA?oc=5" target="_blank" rel="noopener"><h3 class="headline">F16戦闘機の墜落は米軍機の誤射か 米「誤って照準」と発表、パイロットは緊急脱出で無事</h3></a>
+      
+      <p class="meta"><span class="src">産経ニュース</span>　12月7日 07:18</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiSkFVX3lxTE9vQ2pLVjZYTWRTWjVjWVh5NkdzUkhBd29oa0N2TnpNbjFtNEtrTHQzOHg1RVd1TXJfNHI2dVhuQmk2WjdfZ2JtYXVR?oc=5" target="_blank" rel="noopener"><h3 class="headline">全長384kmのJR本線に「新駅」検討へ 実現すれば「日本最大級の商業リゾート」へのアクセスが改善</h3></a>
+      
+      <p class="meta"><span class="src">乗りものニュース</span>　12月7日 07:12</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNYmhIbXF2TUhMazdQbzA3RWI1cFhrSnBhckowUnhUSHBGQm1VY1hyNXYzeW5DcWNhZk93cjY5N2RvakptbkxDZk9CdGVJZFpuWU9raFJFMGQ2NmdmZmdWbVlid0N3V1dzY04tR2RLV0xVV1Y2OG5UbVZSaGNOaDBxYWlhazBxdzJ2?oc=5" target="_blank" rel="noopener"><h3 class="headline">「忠誠足りない」駅長２人を処刑…金正恩“専用列車の旅”で死屍累々（金賢） - エキスパート</h3></a>
+      
+      <p class="meta"><span class="src">Yahoo!ニュース</span>　12月7日 06:15</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMibEFVX3lxTFBpb0NwRGpkcEx2OUJhSWFvNUhIU2gwRFI4N0hNc1RBOHZQaGhCM0JjdjBxbms2bHNudUpKRkhuWHc3OHROQVFXNzRHd0xVRlZkZVdXQU9ic05NeHFnMHJqazRoLUlPc0VmSUtfTw?oc=5" target="_blank" rel="noopener"><h3 class="headline">【笠原一輝のユビキタス情報局】 AWSのGPUキラー新製品「Trainium3SR」と「Trainium4」の正体</h3></a>
+      
+      <p class="meta"><span class="src">PC Watch</span>　12月7日 06:11</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE85aEJRSU03eHlEQTEyNDI0c1R2MExXLW5OQk43N0Rpc2xkalhyeGVrUkdOZDBSc2pQTGdUbkZLWjNlaWQ0MS1YemZESVhFaTB5MFhNbW1UNE91QWc?oc=5" target="_blank" rel="noopener"><h3 class="headline">たった1つの企業買収がバフェットを〈投資の神様〉に導いた…｢割安株に長期投資｣という理想像の裏にあるスキームとは</h3></a>
+      
+      <p class="meta"><span class="src">東洋経済オンライン</span>　12月7日 06:00</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTFBxWlFBUm9ycVBtQ2ZuT3drcFdhUzlsZG9YV3pMTFotNUhwMTB0Y0tlSzhiYTIyekdhejl2RndmQnBwMmRvZ0pveXlfSmRldXRkb3BvSHlB?oc=5" target="_blank" rel="noopener"><h3 class="headline">年収が低い会社ランキング2026【大阪府・200社完全版】くら寿司、サカイ引越センター、エディオン、「鳥貴族」は何位？</h3></a>
+      
+      <p class="meta"><span class="src">ダイヤモンド・オンライン</span>　12月7日 06:00</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE1uQnNTUFdVWERJNnpsN0pqOHBhMGZIRVQ4ODlnYTQ2WFN6Ry1PMWszcldTS1ZUMklvTHUzUW9hVVpRaDBIQWhEbzNhdndTVWdpWUxzdW9R?oc=5" target="_blank" rel="noopener"><h3 class="headline">マンジャロ渡航、福岡照準 韓国人「旅のついで」受診殺到 半額以下の〝聖地〟「医師はモラルを」</h3></a>
+      
+      <p class="meta"><span class="src">西日本新聞me</span>　12月7日 06:00</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE80ajZSYkJXdXc1X0sxZW1KZVY0dWhCRHVKa1YzUTdMaHlwQzlWNXlISDRFME84RmdzN0wxcDg1THhOTXU1dDRqcTE5bHZYZmpKOWRlWA?oc=5" target="_blank" rel="noopener"><h3 class="headline">中野駅西改札開業でセレモニー 中川翔子さんも「宇宙最強の街」と祝福</h3></a>
+      
+      <p class="meta"><span class="src">中野経済新聞</span>　12月7日 05:59</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE1GckF0VUpXVnlfMWNJdkFPVHJnZDlSclgtQ09wc0o3SnNDbjM3YUd3TFZYMUprYXVmRkFOS2NpUWxsSWFHOEpITnRZZmRWLWhxSzFYLW5KblBpeDlMcUNGUnFBdllnX2dsZW5QV3dTLUhmSjYtQ2o2MENrN3A4VTQ?oc=5" target="_blank" rel="noopener"><h3 class="headline">サウジ首都の高層ビル攻撃 フーシ派、無人機と報道（共同通信）</h3></a>
+      
+      <p class="meta"><span class="src">Yahoo!ニュース</span>　12月7日 05:55</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTFB2N2RzSl9XOF84cFhFd0xRdEpLRmxrUW1Ib0NFMG42U1p5LXh0NjR4dDd0VFM4SjN5NEpGNmEwRnJtTVZFcDRqOFFWMC1sNThxTjVLcDlETTJ4LUx5V3lF?oc=5" target="_blank" rel="noopener"><h3 class="headline">正月控え もち価格の高止まりが続く コメ不足のあおりで</h3></a>
+      
+      <p class="meta"><span class="src">NHKニュース</span>　12月7日 05:48</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTFBkVjhVc2FUeWxOYktFSFh4SExNMEFnb3JqVnk2X0lyRy1YNi03ZUJjZFRWb0NST1RTSlhrT1FqZkwxcEpaeXE5VTlYZXhsbElKSFFEU185OHBXT2F4dkxV?oc=5" target="_blank" rel="noopener"><h3 class="headline">FRB利上げ決定との予測大勢占める 来年の政策金利見通しに注目</h3></a>
+      
+      <p class="meta"><span class="src">NHKニュース</span>　12月7日 05:43</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE4zVHNodzJaWUstRUs5a0lyd2dzNHRrWmlWbTVubmVlODVVbmRienZHcXlTcFJzNnQ4UEIxb3U5dnJ5TnBDZlo3cmdIVzA4NGlXbHQxY2JWY0Q0bTlJeDM2VEtEY2RpMVZuUVpPU2lBS3RNS1QwNWc?oc=5" target="_blank" rel="noopener"><h3 class="headline">＜主張＞事務総長選の難航 常任理事国は責任自覚を 社説</h3></a>
+      
+      <p class="meta"><span class="src">産経ニュース</span>　12月7日 05:01</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE5YUnp6Y2ZNSWZxOXVvUk5ORTdWSTA1NVpKUUtMeFpaTzJ2RktZQlh6aWt6NWlKRWRkYVU2cUs0UHc0RGZ3aGhYWEtvUnNleFRSenVTRGpSaTYybzdfQi14QWxIRTBhcTdqTDFEUw?oc=5" target="_blank" rel="noopener"><h3 class="headline">円相場4カ月ぶり161円台 ドル1強、日米「利上げ比べ」が焦点</h3></a>
+      
+      <p class="meta"><span class="src">日本経済新聞</span>　12月7日 05:00</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE01RlI4WEFGcjJJRjZ0OFFpN3l4Vm4wSHJPaVByZVEyUWVic09VS3RjMkpjcm1nZnI1NUUzRDRheDZnbUlfSEdpdE84SEpQTmFtWnJDTmhFdVRKZ0kxcVVEclk1cmQ?oc=5" target="_blank" rel="noopener"><h3 class="headline">ネット暗号技術に弱点、米２社がＡＩモデル試験中に発見…米政府が次世代暗号技術への移行求める</h3></a>
+      
+      <p class="meta"><span class="src">読売新聞</span>　12月7日 05:00</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE9NWl9qa2FYcGZfUUdLODJhNXFBbGVfZm5TU0pTZ2wxU0Q4UWhMMms2MTg0czBuTzh0d0xvVWpjaVZnTnFFM1U4M2dBXzJtWHJNUHRoUTdQZlYtYjQ?oc=5" target="_blank" rel="noopener"><h3 class="headline">就活生が投票した業界別｢就職人気ランキング｣…約3万票を集計してわかった&quot;選ばれる企業の実態&quot;</h3></a>
+      
+      <p class="meta"><span class="src">東洋経済オンライン</span>　12月7日 05:00</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE1rWDFpdTRJbk5GTXlfSWMtbUhHZU5BZ09NT0NtajBjSDE4T0doSzNQdm1vVDdoZEJEaVdpelE1dEVyZE4wbXJacHV1Y1Z3b0NWVUpLTlBuaFpkVm9EcmNBQVV6NUhzOWxjRi1NRQ?oc=5" target="_blank" rel="noopener"><h3 class="headline">マンション価格の「相場」が個人に見えない理由 情報独占にメスを</h3></a>
+      
+      <p class="meta"><span class="src">日本経済新聞</span>　12月7日 05:00</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTFBnekZ3Z2VYSWRObm5KMVF0NmlISDdBWEltTFBKNlZkNnVZZFlzTWh0eWV0bjNlejlEZlppQlFuSWFxTkpTalNaX01INUhTSXZWUWxuTzlSOFJLRlVzYUxjNnlJeVI?oc=5" target="_blank" rel="noopener"><h3 class="headline">インドで日系不動産が大型開発続々、ムンバイで１兆円規模５件…人口増加と経済成長続くインドの需要狙う</h3></a>
+      
+      <p class="meta"><span class="src">読売新聞</span>　12月7日 05:00</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiakFVX3lxTFB6RVl1Sm1pVUNPWTI1a3dvbmtrSnVZTE5NM0d1QjdrRXIwT0dTR1IwbE5NZHV6Q3ZhMmpRU2tzbXRkM0RLMVBvQTN3Nm5HWDByR3F0dlJadWEzXzV1bmtYUnBvUnplNFh1S2c?oc=5" target="_blank" rel="noopener"><h3 class="headline">SaaS統合管理「ジョーシス」に不正アクセス 利用企業のアクセスキー窃取のおそれ 発覚まで2日半</h3></a>
+      
+      <p class="meta"><span class="src">ITmedia</span>　12月7日 05:00</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE4wRThGLWJnNHlnWGI1dFhHOENUb0xRQTQ5QTN1TlRZaVhXR0dadlZPTlZiVXBFZ0luOWZxcUxqdldTTVJaNkgxOTRSdjRnUzYzN2VnMmswVkx6MmtrbDBaX0dnZXVybmg1V01JUg?oc=5" target="_blank" rel="noopener"><h3 class="headline">キオクシア、目標株価の引き下げ相次ぐ 大規模自社株買いに注目も</h3></a>
+      
+      <p class="meta"><span class="src">日本経済新聞</span>　12月7日 05:00</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiakFVX3lxTFBkQjBJal9wb2ZKUVdtNjRTdEM1UWUxT0tjNDNDaEdDUXFIcVNESDhPMmw1dVNydGh1Yk9qUTNMZmc0ejR6RjEzUENZOWRZNWlnaFZBeEdaWFZLMHd3ODlzQW1XZmtoa0dVbHc?oc=5" target="_blank" rel="noopener"><h3 class="headline">「Yahoo!メール」件名など誤って外部送信 「Yahoo! JAPAN」含む9アプリ、電話番号含むトークンを最長7年にわたり送信</h3></a>
+      
+      <p class="meta"><span class="src">ITmedia</span>　12月7日 05:00</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE9DdVpIQWtpWS1KdXhXSFQ3VF95WVRndnRxVnlFTVhwNFQ5dURuSlhGZmI3X1A2LVJSU3hENlNnSkw5VWExYWhRN0FNQ3V3Z2lfbjNpaDhLanNSU3FZU2g0WnRR?oc=5" target="_blank" rel="noopener"><h3 class="headline">フランスが兵役制度見直し、１８～２５歳の志願兵募る…ロシアの脅威に備え予備役増やす狙い</h3></a>
+      
+      <p class="meta"><span class="src">読売新聞</span>　12月7日 05:00</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMibkFVX3lxTE9lRmQtVlR0OXdNLUJoYWw5TkFPcjhSVXNTUnVjWmtHWXhZTTJReHJUcHdHWE5iaHJ3UGZDQnJ5WHRXVE01TnpzZHZxVGxWTXh2ZnFHR2lMWk1jQ2V6OHJfYUxGcGVram9IVkM4MVBn0gFzQVVfeXFMTmhVTE1sSVlLcVozdjRCTGt1RkZxTS1CdVNOSVFKMU4zMFN0M3JKMXZRLWtRcHRnc0tzNWhNWXJEYWJGRDFuR1BDTDlQa1gwSVB1Yno2REVDeTBfc3ZxaFI2SWRYYlNuaUE3U1JQVUhyakEtOA?oc=5" target="_blank" rel="noopener"><h3 class="headline">米民主党・上院トップのシューマー院内総務が引退表明 2028年の次期選挙に出馬せず 「新世代にバトンを渡す時だ」</h3></a>
+      
+      <p class="meta"><span class="src">ｄメニューニュース</span>　12月7日 04:16</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE83X1lFQ09HM3lLSU5RRGp2R3ZUOE91VXlIQnYwVnJVNkxTRjl0RmJWVm5NZUdDY3dCWnluMHJ2bzhlTEdMTVNtWFlTem0wb1B6aXJCTWVGdmh0dU9Sd2NpS2FuRlhfUmlpTTdYNg?oc=5" target="_blank" rel="noopener"><h3 class="headline">2026年日経弁護士ランキング 太田洋氏が企業法務で5年連続首位</h3></a>
+      
+      <p class="meta"><span class="src">日本経済新聞</span>　12月7日 02:00</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8tVHY3Rk1CZ1V1Nm1GSFdKVEtVSk1pU1pOZDh4ZHdIdnFCZXJZOUFna1FZRjhtZXZhLUlEZXNsT3N4aGdpNnNVcXNxcnhURUFHVTMzWmd2MmVhOHpoaWN1NTh3dmE2MWs?oc=5" target="_blank" rel="noopener"><h3 class="headline">トランプ大統領、FRBに｢大幅利下げ｣要求－利上げ予想される会合控え</h3></a>
+      
+      <p class="meta"><span class="src">TBS NEWS DIG</span>　12月7日 01:52</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTFBBNVJ4eVk3SVBab0E3cUZUMG9paXZ4dVhOY3pNRXhiYWdrbkF3MHByV2ExS2lUZnhnbW9aNEdiQlh3MjdHUWt0a0V0cXFzMWVYcm5TanNYZVVNNmFzYjBtbU1LMVo?oc=5" target="_blank" rel="noopener"><h3 class="headline">還暦を祝う赤い花火６０発 松本では華松煙火が打ち上げ</h3></a>
+      
+      <p class="meta"><span class="src">市民タイムス</span>　12月7日 01:06</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE9hTl8zRzlZYUw1X3Z6SEd2cTNDWlpBWkl4RzNHQzBTb2MzMUw1aXB3TXRsYk13Y3ZtM1VNNjc1ajFBLVhoZnkzTk80c3BhVUNRNk5DRHVkTU4?oc=5" target="_blank" rel="noopener"><h3 class="headline">プレミアム商品券に大行列／弘前｜行政・政治,経済・産業｜青森ニュース｜Web東奥</h3></a>
+      
+      <p class="meta"><span class="src">東奥日報社</span>　12月6日 22:36</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTFBpOVdPR2VWeGoxRUdkZERfR0N4QUd1NjRoVGhjNG52bkhYandLMllUNnRVNkg2ZkhROUJOMmI1dGROZTFDd3hJaEd3U0dUUmhLdll2QTNIZVgzM2RLeG1QUTkxX3pCWXFINklnY2Zpd01JcDJHWUE?oc=5" target="_blank" rel="noopener"><h3 class="headline">ネタニヤフ首相、ハマス軍事トップ殺害と発表 イスラエル、強硬姿勢変えず</h3></a>
+      
+      <p class="meta"><span class="src">産経ニュース</span>　12月6日 22:16</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxOWnNWN1N0SEowNmpiRVViQ0hBWGFSNzNnWmpFdTFrSThOaFFIVDQwRE8zM2lEemFzZzBoN1dvRGpOQ0s1YkJScGxKUld5S3M5MkF0MXh3dkJQNVhmaURkbHhwSHE4OWRZTl9nRC1KSDIwWFJGZHhmTFpkTUczWHhBYXlWbXVTLVozOXUxY0FR?oc=5" target="_blank" rel="noopener"><h3 class="headline">【食事中閲覧注意】スーパーエルニーニョ、北米で牛のふん尿の大洪水を招く危険</h3></a>
+      
+      <p class="meta"><span class="src">Gizmodo</span>　12月6日 21:00</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxOajhUZ0wtSTdFY0g4dmRoazllQWU4SVoxc3I5WEpOZGVaYzhHbVoya1Y3UTNuZFFPTndVQlBhUWppS0xkekpjWldRNWxHVThoaXF2eDVUWEpJRFBsWkFqYXAzTVEzaE1XazZTN29DT18xSktJM0tPU0U0SS1aNlpCT2E5YUh4ZzFiOGfSAY8BQVVfeXFMTllUWW1hMGFrcE9GQ0xoWVRxZng0NGN2eGx3eFVsUXBkdExsV1JkTER4YVNMS1ZRcVJmQ1Nnc3NUTWctNjhqQWtDcUo2YlpZNWVLS19FOExmU2tVVDAwLTMzaTRTOU12ejc2bXJzaC1mR2NjcFltR3NnZW9nUWdiVlBVbW8xOUFZR3gzRllVMmM?oc=5" target="_blank" rel="noopener"><h3 class="headline">イラン、女性のバイク運転解禁 タブー視改め、融和姿勢演出か</h3></a>
+      
+      <p class="meta"><span class="src">ｄメニューニュース</span>　12月6日 20:32</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE1qRmlRYWIzUnpNaVBHcXU4LUF6OGhlOW13eTlyNGhLcnVQamtvOUV5ZFJTTDBlbWdfX192V0xNMXVIY3dXZkVha3dNNW5UdE03Ni1JOUlWbGhKb0RncUc0cjhVVVNoSjNHaVRxMDBfVVVPTE94ZEZWQUhqT05NdHc?oc=5" target="_blank" rel="noopener"><h3 class="headline">クールジャパン機構廃止で責任は誰に 「官民ファンド」でも国の出資9割超、赤字540億円の大半は国民負担か</h3></a>
+      
+      <p class="meta"><span class="src">Yahoo!ニュース</span>　12月6日 20:10</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE1YTUYzTC1yaWdTQ3BJY21kRjE1cF9aR0xjTDg1UzlRcFNyVXdwam1QR1l4c0gxX0huOXFXd2RWOXFzanY4Ui1JNlVZRDAzYXdTdTd0YUNR?oc=5" target="_blank" rel="noopener"><h3 class="headline">F-117復元の舞台裏、塗装をタイムラプスに ロッキードが公開</h3></a>
+      
+      <p class="meta"><span class="src">Aviation Wire</span>　12月6日 19:45</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE9pcUZVS204UUQ0d2d5Q3RVZktCX0dXdmloN0VaSlBtV2NmVVdKYWNvOXJWSGdJd1k4cFVxWUJVTTBMNHlBY0JVdmVXYXVGcVVFV0dfNg?oc=5" target="_blank" rel="noopener"><h3 class="headline">人間の脳には「スプーン1本分」のナノプラスチック、脳の重量の0.5％相当 25年研究</h3></a>
+      
+      <p class="meta"><span class="src">CNN.co.jp</span>　12月6日 19:11</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTFBtOFhGVEUxZTdrSVpDTGg2aFNwU21NVTlLQVhlZmRZMlFwejNOc0dubXlya0k3Tng5cE52dmxyM20wSkUwTW5UaFV5SUF5OGppZWRObkhIVHpJQnFBT01rOVFB?oc=5" target="_blank" rel="noopener"><h3 class="headline">露軍がクリスマスツリー設置広場など攻撃、ザポリージャで５人死亡…ゼレンスキー氏「子ども標的」と非難</h3></a>
+      
+      <p class="meta"><span class="src">読売新聞</span>　12月6日 19:00</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE44V0g5MFVkei1Pcy1tXzB6U2dDWEJRdlVJTkp3LTlyR3dHRlI1UjlRQkVVU3l6NDRHeXhBUl9fVkdFQlY0NkhweTk2V3NEWnBLNGFZbEh2OHI5RG80TWNsUlVVZ0M?oc=5" target="_blank" rel="noopener"><h3 class="headline">電源タップ入れ替え、お手頃ウォーターフロッサー、静音NAS 編集部：臼田【ブラックフライデーほしいもの】</h3></a>
+      
+      <p class="meta"><span class="src">Impress Watch</span>　12月6日 18:30</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiU0FVX3lxTE14TTZGY0M5Ry1ZNHgwWmpody1LQkd0VC1oQU55VXk0SlpxOHJDcE5ZSTAwNVVUMkhKWUJoU180cjZjcXBRTFlOellwdlM1OTBiVkFN?oc=5" target="_blank" rel="noopener"><h3 class="headline">アフリカにおけるロシアの軍事プレゼンス、ウクライナが突いたその弱点とは</h3></a>
+      
+      <p class="meta"><span class="src">CNN.co.jp</span>　12月6日 18:12</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMickFVX3lxTE1WUXNlRi1vRFdTYVkyNVIxWVF4dVlidmlBeVZ5VkVKa3lOeWJnaS1pNHBJQndET2pDVHRINEJzLUZJa2NuTXBlWTRqVktuWi1IYW5Za1IxZHo1Vm9EU182T0pMREMyTmVZd2otMmE5TEtRdw?oc=5" target="_blank" rel="noopener"><h3 class="headline">マクドナルドで火事 2人けが 「爆発音がした」通報も</h3></a>
+      
+      <p class="meta"><span class="src">テレ朝NEWS</span>　12月6日 18:03</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiTEFVX3lxTE92ek9xU2ZDWU9RcVo0QnV4TDd2SmZfUy1RVWF2SFlNNk1BZzVHSGFrUkl0Y3JFd3pnR0dzVWUzSzBGWU1UR29KamtCVW0?oc=5" target="_blank" rel="noopener"><h3 class="headline">【富裕層の5つの階層】2025年、二人以上世帯の貯蓄の中央値「1264万円」はマス層。3000万円以上は22.7％</h3></a>
+      
+      <p class="meta"><span class="src">LIMO | くらしとお金の経済メディア</span>　12月6日 17:59</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE5ZWmtxS0g0b21MUlo1Zy1rN3V4Si1EaXoyekxGWWlEVXp5UzNacHcwNkdEOUFRaUhFVF9QSmRaNkRsNUpzS2pnN0VLSEN0a18zMVdaZmNNdlFTZndDWHJEdmNB?oc=5" target="_blank" rel="noopener"><h3 class="headline">パキスタンの鉱山関連施設が襲撃され外国人ら８人死亡、特殊部隊が犯人射殺し人質救出…分離独立派が犯行声明</h3></a>
+      
+      <p class="meta"><span class="src">読売新聞</span>　12月6日 17:33</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE5wWFJtTjFZeHhiZHFtMDlBVDBVU0pfZF9EZ2lXbEphVXE4b0xYNkVSZ1M0OWNUWmJxRkZwRWs4c1htLUpSYmhBU0J6ZTl0MXFVdzNEQVNQWG11R2syTXloWEFjQQ?oc=5" target="_blank" rel="noopener"><h3 class="headline">不明ＭＨ３７０便の捜索再開 家族ら、機体発見期待―マレーシア</h3></a>
+      
+      <p class="meta"><span class="src">時事ドットコム</span>　12月6日 17:31</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE1yMWpiWGxJT0tkcXpfbFZ1cU1KUGI2VkRac1VtQWIzYWNWVmdveVpVdlZ4QkVkZzItbFZub2FRcWprUDF2aGJlclFkOHo2QlZVZFNUTV84X2R3V0ZkejJV?oc=5" target="_blank" rel="noopener"><h3 class="headline">抹茶の次はUBE？世界で加速する「ウベ」ブームとは</h3></a>
+      
+      <p class="meta"><span class="src">NHKニュース</span>　12月6日 17:16</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiTEFVX3lxTE1yVzZhMHVFWEFQRmtXZVhtV282Y0hkNFRuWnU2cGhFU25ub21KakRrRUFPa2hTQVpMTFlmVDZjcjlscl9YY2phMW5ZSmk?oc=5" target="_blank" rel="noopener"><h3 class="headline">【速報】あの丸目4灯はもしかして次のスカイライン!? 雨の富士に謎のセダンがサプライズ登場!! 運転席から降りてきたエスピーノサCEOもベタ惚れ!!</h3></a>
+      
+      <p class="meta"><span class="src">ベストカーWeb</span>　12月6日 17:13</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiUEFVX3lxTE41SFVjNXpBOGNkY3dDSTZwMmlMNWtmYVlBanhsV1V6NUoyTHRmNlBtbmE3dnNkdm9uMlpjTDRFWE1hYlZIbXU4bExtQlhsZ2l0?oc=5" target="_blank" rel="noopener"><h3 class="headline">シニア向け一人参加ツアー 人気</h3></a>
+      
+      <p class="meta"><span class="src">Yahoo!ニュース</span>　12月6日 17:05</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE9IOVZPeG11R1RGQUdTN3M5MFFiS0ZVUUJqMllFUmNFa0pESVVSRV9OdnBkT2ktMXl2LThnRzQzNk9FX1Y5bW1vWmdxRmNkZi1Gb044RFk3Njc4ajRDUHRHamRrWHVfM1NWMHRRUmtsUlJvTzVxc2c?oc=5" target="_blank" rel="noopener"><h3 class="headline">楽天証券、個人情報大量流出後も記者会見なく…進む顧客離れ グループ全体へ不信感波及</h3></a>
+      
+      <p class="meta"><span class="src">産経ニュース</span>　12月6日 17:00</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE93RTNvQTZEcVJORGVYcmhSMVFRcmxFU01YN3FmRHcyMHJXczhEQlh6UFFMLUZZcC1SQzBPcW53dHo1eElJWDF4bEhwUkpYVEhhZFMwbmNtd01Iby05TUZVckl2SWVqekpS?oc=5" target="_blank" rel="noopener"><h3 class="headline">家のタンスに眠ってない? 推計8兆円の「国産資源」を救い出せ</h3></a>
+      
+      <p class="meta"><span class="src">毎日新聞</span>　12月6日 17:00</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiUEFVX3lxTFBHMnhzZGMtaGdfYjl6QXVBLU4xUHVHRzJTZzVpb2gxdTlvTkJNMjRHWVVmSmpFZnE2a0JoTjZiWmNVcTRKejlnZXFwZTBZQnE4?oc=5" target="_blank" rel="noopener"><h3 class="headline">居酒屋倒産 過去最多ペースの実情</h3></a>
+      
+      <p class="meta"><span class="src">Yahoo!ニュース</span>　12月6日 16:50</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE8yaW9jSGd5NnY2cVRocU83RDZ6aVZHMUtqekRtVGxWdWpwNGwxQ2FWMF94cXFvZWkxODVlMXpEWG1TZmtkUUY4Tk9RNE9HczJ3d29NQ2F1V2VoSy1KQ25IbUtJSWxZR0REeG02M3NKVTQ4VnJoUkE?oc=5" target="_blank" rel="noopener"><h3 class="headline">中国海軍、新型強襲揚陸艦「四川」が近く就役と発表 遠洋での作戦能力向上</h3></a>
+      
+      <p class="meta"><span class="src">産経ニュース</span>　12月6日 16:47</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE5ObF9HXzNsVlYyUEdfcXVlaEFFVGdLaHRoUlp6aTExU2V0Q29ZOWdDRlB4WlFERDJCRUx3WEQyTldkczRfRWFxZWZmeVVFejNsdjN2bkVOUFU0d0ZFQXc?oc=5" target="_blank" rel="noopener"><h3 class="headline">ヒズボラ指導者が「無期限」の抗議継続表明、首相は「戦闘行為」と非難 レバノン</h3></a>
+      
+      <p class="meta"><span class="src">Infoseek</span>　12月6日 16:10</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE1GTGdCRmJLYkdxZ2tESl92OFZFTFpnM1dWNzVHU3V0OG9PV214dlJqNE1IM0RxQ2RYMWFLRThtWi04MHhtdk85NVV6Mm5sR3pKVTRQTU1xekkzVWxCbEQtUDlpZXBxOEpuZV9jTUZ2akNobnlMSDktVk13eHl3MTA?oc=5" target="_blank" rel="noopener"><h3 class="headline">厳冬期に近づく戦場、創意工夫とテクノロジーがウクライナに稀有な勝利をもたらす（CNN.co.jp）</h3></a>
+      
+      <p class="meta"><span class="src">Yahoo!ニュース</span>　12月6日 15:35</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiS0FVX3lxTFBoMHpFY3RsNU9BQi03clBldlBqNmlnaU0xRjFGbmRJRy1PS3N0eExJRXlfX1lpV0o4ZHdZZk1fMGFmbTBCTThkTDhxSQ?oc=5" target="_blank" rel="noopener"><h3 class="headline">【速報】日銀、今月利上げ方針を政府に伝達</h3></a>
+      
+      <p class="meta"><span class="src">47NEWS</span>　12月6日 15:11</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMifkFVX3lxTFBSZDlLM29zazJ6b09kOUt5Y3FPNjZYWmFMVFBxUU5kTVZJTHluWHRQbmV0N3IyaW9nWllrZjZBR1hCc3ZmRWw5LUQtY1VySlVaUHlEQ25BSFZDdUxBaDdnVlk5RU5XRHpfdVRNTDROYjlzVUhLZzNEZ2xENFZKdw?oc=5" target="_blank" rel="noopener"><h3 class="headline">［画像］スバル、太田市の群馬製作所本工場で「レヴォーグ レイバック X-BREAKプロトタイプ」初公開 / (2/4)</h3></a>
+      
+      <p class="meta"><span class="src">Car Watch</span>　12月6日 14:24</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiRkFVX3lxTFBUdnNrMTY1cHBPRms3SUZpS2RCRFJESWduaTJyMUVIWnEtTVBhZ2d4LWZaVHU4c1VRNV9zSnMzNWpITzhQX3c?oc=5" target="_blank" rel="noopener"><h3 class="headline">日本でも普通に買えるといいのに…マツダ「ロードスター」の“2リッター＋ソフトトップ”仕様が米国で進化 日本向け1.5リッター車より約35％もパワフル</h3></a>
+      
+      <p class="meta"><span class="src">VAGUE(ヴァーグ)</span>　12月6日 14:10</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE9OTEg3a01QWDlwWk82T2pCQzhKQjNndm1OUklLUWNwai1vczJiWlB0NVFZQkJFdGxZemU0aDg1UGNRVE1aQzN1MVppQjRlUEM0WmNzdlZPc2JYUW1WRURJ?oc=5" target="_blank" rel="noopener"><h3 class="headline">京王線 運転再開 桜上水駅とつつじヶ丘駅間の上下線</h3></a>
+      
+      <p class="meta"><span class="src">NHKニュース</span>　12月6日 13:49</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTFBtcnhLZmx0TENBRUVIb1J4TlRxVXQ1N3ZKMm83TlRISnA5N2VsUEZ1b2tWSFZXNEJ6Y050cWdhZ0o2U3FRUFJDVmMtemJhc1JCdkdhSEZaVkwyOVVaRElz?oc=5" target="_blank" rel="noopener"><h3 class="headline">消費税減税法案めぐり与野党意見交わす NHK日曜討論</h3></a>
+      
+      <p class="meta"><span class="src">NHKニュース</span>　12月6日 12:50</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE9NdVZTekMtczRHQWw0ZnhsS1ppWlJNa1B4Qkp0S1FObk02NF9wU0YwZUhrMU5HeVpOY2R0VDBDUmpCc1JNWWxOeFFfNmpvYWVYcGI3VW9QTFlWR3JpM2VkRFFKdWZzR0RKUVFKdQ?oc=5" target="_blank" rel="noopener"><h3 class="headline">メルセデス、週2.5時間の追加労働で労使合意 工場閉鎖は回避</h3></a>
+      
+      <p class="meta"><span class="src">日本経済新聞</span>　12月6日 12:11</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE1pZWg5S2VYZHBQMHN6YXE5OGNhcDRlV3NwUFdIZzF5UGV0U3Jyb2VzTFctM0VEM21iTDUtdmZwWnJacUg0VUVfX2xJUGtuVGNpMk5tclROTTJ4TjZnVEx1MWhHMkx6dGpJZWFRcQ?oc=5" target="_blank" rel="noopener"><h3 class="headline">アララ、個人情報漏洩が8203万件で確定 不正アクセス受け</h3></a>
+      
+      <p class="meta"><span class="src">日本経済新聞</span>　12月6日 12:08</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE9nUkhET3d0TUdFbnNBbS1wajFGVkFVNE90bjFyZG5lbmZDYjdEQm9hZjdwYmFJNk1iZGk2eGNuNlFhQnJaMVBJU1J2UEFaRjZnemFldjNaWTNQVDVxLTlHTE1OWWJyTzJBeGp0UFRMU2hxNVgtRlAyNnlUVmxTWGc?oc=5" target="_blank" rel="noopener"><h3 class="headline">26人死亡の中国トンネル火災、高速道が一部通行再開 運転手ら5人拘束（ＡＦＰ＝時事）</h3></a>
+      
+      <p class="meta"><span class="src">Yahoo!ニュース</span>　12月6日 12:07</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTFA4dnBZUEhoaW9xVjNfTG1VQkZTRHJidUtvdEt4VDFzOWZCRExSNFU2aHMwd1B4cjE1c1E2VzBXRGU0OVFXT3lhLUd0S0NtMXBMYlNkTTRERVhpenRrWmwxNkNB?oc=5" target="_blank" rel="noopener"><h3 class="headline">新型トヨタ『MR2』開発に新展開?! 2ドアクーペの「GRヤリス」登場で近づくXデー</h3></a>
+      
+      <p class="meta"><span class="src">レスポンス（Response.jp）</span>　12月6日 12:00</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTFBzaUVrZXlHZUpFbmE2ZkxEc1c4UUVBbDJndjVpR3I5LXRubzlqWWU4VExUSzYzeW0yOXlwam8xVnRrZ0F6eEFiNk5sQTI0X2c?oc=5" target="_blank" rel="noopener"><h3 class="headline">2年ぶりニスモフェスティバルが雨の中スタート。フォーミュラE『GEN4』マシンのカラーリングが世界初公開 | 海外レース他</h3></a>
+      
+      <p class="meta"><span class="src">autosport web</span>　12月6日 11:43</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiQ0FVX3lxTFBJUk5tcjN6bXFiQUx3bjdTOXR2YmZ4bWFKUFdQWlBObzA1VU0yZ21keEkwR0tyRWtOZWdNS09EaUV4dE0?oc=5" target="_blank" rel="noopener"><h3 class="headline">ビットコイン、暗号解読懸念で840万円台 来週のFOMC・CPIが焦点｜bitbankアナリスト寄稿</h3></a>
+      
+      <p class="meta"><span class="src">CoinPost</span>　12月6日 11:30</p>
+    </article>
+    <article class="item extra">
+      <a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE5MU0xOV1ZfdER1V0RzSUwwUFdxb0hWR2cwdTR0MzNDSXgwdENVUVBIZFJvY3JxQ09pM25HUjdWM3l1V3hpTzh1WjFORUJ3RFVXY2ZkSV92bE5aWGU3S0E?oc=5" target="_blank" rel="noopener"><h3 class="headline">サメに襲われ男性サーファー不明、捜索中に遺体の一部発見 豪東部</h3></a>
+      
+      <p class="meta"><span class="src">Infoseek</span>　12月6日 11:22</p>
+    </article>
+    <button class="more-btn" data-count="83">もっとみる（あと83件）▼</button>
+  </section>
+
+  <section class="card section">
+    <div class="section-head"><h2><span class="material-symbols-outlined">eco</span>ライフハック</h2><span class="count">1件</span></div>
+    <article class="item">
+      <a href="https://liberaluni.com/sp500-bear-market-5percent-drop-speed" target="_blank" rel="noopener"><h3 class="headline">【大暴落はない？】S&amp;P500が「たぶん大丈夫」と言える理由を解説</h3></a>
+      <p class="excerpt">S&amp;P500の下落が不安な人へ。1950年以降の弱気相場11回では、史上最高値から5%下げるまでに4〜24営業日かかっていました。今回は23営業日と比較的ゆるやかです。データの見方と限界、弱気相場を受け止めて乗り切るため……</p>
+      <p class="meta"><span class="src">リベラルアーツ大学</span>　12月7日 07:00</p>
+    </article>
+  </section>
+
+  <footer>
+    啓報　—　11:08 刷り上がり ／ produced by くろえもん
+  </footer>
+
+</div>
+
+<script>
+  document.querySelectorAll('.more-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var sec = btn.closest('.section');
+      sec.classList.toggle('open');
+      var n = btn.dataset.count;
+      btn.textContent = sec.classList.contains('open')
+        ? '閉じる ▲'
+        : 'もっとみる（あと' + n + '件）▼';
+    });
+  });
+</script>
+</body>
+</html>
